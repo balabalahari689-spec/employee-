@@ -1,8 +1,8 @@
 const fs = require("fs");
 const path = require("path");
-const sqlite3 = require("sqlite3").verbose();
+const { DatabaseSync } = require("node:sqlite");
 
-// Store the SQLite database file inside backend/database/
+// Store the real SQLite database file inside backend/database/
 const dbFolderPath = path.join(__dirname, "..", "database");
 const dbFilePath = path.join(dbFolderPath, "employee_management.db");
 
@@ -13,46 +13,39 @@ if (!fs.existsSync(dbFolderPath)) {
   fs.mkdirSync(dbFolderPath, { recursive: true });
 }
 
-// Promise helper for INSERT, UPDATE, and DELETE queries
-function runQuery(sql, params) {
-  const queryParams = params || [];
-  return new Promise(function (resolve, reject) {
-    db.run(sql, queryParams, function (error) {
-      if (error) {
-        reject(error);
-      } else {
-        resolve({ lastID: this.lastID, changes: this.changes });
-      }
-    });
-  });
+// Convert SQLite rows to plain objects for easy JSON handling
+function toPlainRow(row) {
+  if (!row) {
+    return undefined;
+  }
+  return Object.assign({}, row);
 }
 
-// Promise helper to fetch a single row
-function getOne(sql, params) {
+// Helper for parameterized INSERT, UPDATE, and DELETE queries
+async function runQuery(sql, params) {
   const queryParams = params || [];
-  return new Promise(function (resolve, reject) {
-    db.get(sql, queryParams, function (error, row) {
-      if (error) {
-        reject(error);
-      } else {
-        resolve(row);
-      }
-    });
-  });
+  const statement = db.prepare(sql);
+  const result = statement.run(...queryParams);
+  return {
+    lastID: Number(result.lastInsertRowid || 0),
+    changes: Number(result.changes || 0)
+  };
 }
 
-// Promise helper to fetch multiple rows
-function getAll(sql, params) {
+// Helper to fetch a single row using a parameterized SELECT query
+async function getOne(sql, params) {
   const queryParams = params || [];
-  return new Promise(function (resolve, reject) {
-    db.all(sql, queryParams, function (error, rows) {
-      if (error) {
-        reject(error);
-      } else {
-        resolve(rows);
-      }
-    });
-  });
+  const statement = db.prepare(sql);
+  const row = statement.get(...queryParams);
+  return toPlainRow(row);
+}
+
+// Helper to fetch multiple rows using a parameterized SELECT query
+async function getAll(sql, params) {
+  const queryParams = params || [];
+  const statement = db.prepare(sql);
+  const rows = statement.all(...queryParams);
+  return rows.map(toPlainRow);
 }
 
 // Insert initial reference data only when the departments table is empty
@@ -114,49 +107,42 @@ async function seedDefaultDepartments() {
   console.log("[SQLite] Inserted default departments and designations");
 }
 
-// Open the SQLite database and create the relational tables
-function connectSQLite() {
-  return new Promise(function (resolve, reject) {
-    db = new sqlite3.Database(dbFilePath, async function (error) {
-      if (error) {
-        console.error("[SQLite] Connection error:", error.message);
-        reject(error);
-        return;
-      }
+// Open the SQLite database using Node's built-in node:sqlite module
+// (Works cleanly on both Windows and Linux without native GLIBC binary issues)
+async function connectSQLite() {
+  try {
+    db = new DatabaseSync(dbFilePath);
 
-      try {
-        // Enable foreign key constraint enforcement in SQLite
-        await runQuery("PRAGMA foreign_keys = ON");
+    // Enable foreign key constraint enforcement in SQLite
+    db.exec("PRAGMA foreign_keys = ON;");
 
-        // Create departments table
-        await runQuery(
-          `CREATE TABLE IF NOT EXISTS departments (
-            id INTEGER PRIMARY KEY AUTOINCREMENT,
-            departmentName TEXT UNIQUE NOT NULL,
-            description TEXT DEFAULT ''
-          )`
-        );
+    // Create departments table
+    db.exec(`
+      CREATE TABLE IF NOT EXISTS departments (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        departmentName TEXT UNIQUE NOT NULL,
+        description TEXT DEFAULT ''
+      );
+    `);
 
-        // Create designations table linked to departments via foreign key
-        await runQuery(
-          `CREATE TABLE IF NOT EXISTS designations (
-            id INTEGER PRIMARY KEY AUTOINCREMENT,
-            designationName TEXT NOT NULL,
-            departmentId INTEGER NOT NULL,
-            FOREIGN KEY (departmentId) REFERENCES departments(id) ON DELETE RESTRICT,
-            UNIQUE (designationName, departmentId)
-          )`
-        );
+    // Create designations table linked to departments via foreign key
+    db.exec(`
+      CREATE TABLE IF NOT EXISTS designations (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        designationName TEXT NOT NULL,
+        departmentId INTEGER NOT NULL,
+        FOREIGN KEY (departmentId) REFERENCES departments(id) ON DELETE RESTRICT,
+        UNIQUE (designationName, departmentId)
+      );
+    `);
 
-        await seedDefaultDepartments();
-        console.log("[SQLite] Connected successfully to employee_management.db");
-        resolve(db);
-      } catch (setupError) {
-        console.error("[SQLite] Table setup error:", setupError.message);
-        reject(setupError);
-      }
-    });
-  });
+    await seedDefaultDepartments();
+    console.log("[SQLite] Connected successfully to employee_management.db");
+    return db;
+  } catch (error) {
+    console.error("[SQLite] Connection/setup error:", error.message);
+    throw error;
+  }
 }
 
 module.exports = {

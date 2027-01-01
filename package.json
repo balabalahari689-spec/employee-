@@ -10,6 +10,6 @@
     "seed": "node backend/scripts/seed.js"
   },
   "engines": {
-    "node": ">=20.0.0"
+    "node": ">=22.5.0"
   }
 }

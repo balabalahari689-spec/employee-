@@ -3,6 +3,9 @@
   "version": "1.0.0",
   "description": "Smart Employee Management and Performance Tracking System using Node.js, Express.js, SQLite and MongoDB",
   "main": "server.js",
+  "engines": {
+    "node": ">=22.5.0"
+  },
   "scripts": {
     "start": "node server.js",
     "dev": "node --watch server.js",
@@ -14,10 +17,6 @@
     "dotenv": "^16.4.7",
     "express": "^4.21.2",
     "jsonwebtoken": "^9.0.2",
-    "mongoose": "^9.14.2",
-    "sqlite3": "^6.0.1"
-  },
-  "overrides": {
-    "tar": "^8.2.4"
+    "mongoose": "^9.14.2"
   }
 }
