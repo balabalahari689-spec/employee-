@@ -64,29 +64,34 @@ async function seedDefaultDepartments() {
 
   const defaultDepartments = [
     {
-      name: "Engineering",
-      description: "Software development, architecture, and technical systems",
-      designations: ["Software Engineer", "Senior Software Engineer", "Tech Lead"]
+      name: "IT",
+      description: "Information Technology department",
+      designations: ["Software Developer", "Backend Developer", "Frontend Developer"]
     },
     {
-      name: "Human Resources",
-      description: "Hiring, employee welfare, and policy management",
-      designations: ["HR Executive", "HR Manager"]
+      name: "HR",
+      description: "Human Resources department",
+      designations: ["HR Manager", "HR Executive"]
     },
     {
       name: "Finance",
-      description: "Accounting, payroll, and budget planning",
+      description: "Financial management department",
       designations: ["Accountant", "Financial Analyst"]
     },
     {
-      name: "Operations",
-      description: "Daily operations, logistics, and project coordination",
-      designations: ["Operations Coordinator", "Operations Manager"]
+      name: "Marketing",
+      description: "Marketing and promotion department",
+      designations: ["Marketing Executive"]
     },
     {
-      name: "Marketing",
-      description: "Brand growth, campaigns, and digital outreach",
-      designations: ["Marketing Executive", "Content Specialist"]
+      name: "Sales",
+      description: "Sales and customer management department",
+      designations: ["Sales Manager"]
+    },
+    {
+      name: "Operations",
+      description: "Daily business operations department",
+      designations: ["Operations Executive"]
     }
   ];
 
