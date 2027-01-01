@@ -1,4 +1,19 @@
+const dns = require("dns");
 const mongoose = require("mongoose");
+
+// Workaround for Windows/VPN quirk where Node's c-ares DNS falls back to 127.0.0.1
+// and causes "querySrv ECONNREFUSED" on mongodb+srv:// Atlas URIs
+function ensureWorkingDnsForSrv() {
+  try {
+    const servers = dns.getServers();
+    if (servers.length === 0 || (servers.length === 1 && servers[0] === "127.0.0.1")) {
+      dns.setServers(["8.8.8.8", "1.1.1.1"]);
+      console.log("[MongoDB] Detected local DNS fallback (127.0.0.1); using 8.8.8.8 / 1.1.1.1 for SRV lookup");
+    }
+  } catch (_err) {
+    // Ignore if environment disallows overriding DNS servers
+  }
+}
 
 // Connect the Express backend to MongoDB Atlas using Mongoose
 async function connectMongoDB() {
@@ -11,6 +26,8 @@ async function connectMongoDB() {
     );
     return false;
   }
+
+  ensureWorkingDnsForSrv();
 
   try {
     await mongoose.connect(mongoUri, {
