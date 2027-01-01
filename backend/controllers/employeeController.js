@@ -26,15 +26,20 @@ async function createEmployee(req, res, next) {
     const normalizedEmail = email.trim().toLowerCase();
     const normalizedCode = employeeCode.trim().toUpperCase();
 
-    // Check duplicate employeeCode or email
-    const existingEmployee = await Employee.findOne({
-      $or: [{ employeeCode: normalizedCode }, { email: normalizedEmail }]
-    });
-
-    if (existingEmployee) {
+    // Check duplicate employeeCode or email with a specific, helpful message
+    const existingByCode = await Employee.findOne({ employeeCode: normalizedCode });
+    if (existingByCode) {
       return res.status(409).json({
         success: false,
-        message: "An employee with this employee code or email already exists."
+        message: `Employee code "${normalizedCode}" already exists (${existingByCode.fullName}). Please use a new code (e.g. EMP013).`
+      });
+    }
+
+    const existingByEmail = await Employee.findOne({ email: normalizedEmail });
+    if (existingByEmail) {
+      return res.status(409).json({
+        success: false,
+        message: `Employee email "${normalizedEmail}" already exists (${existingByEmail.fullName}). Please use a different email.`
       });
     }
 

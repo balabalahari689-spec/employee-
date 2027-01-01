@@ -59,6 +59,8 @@ function showAlert(message, type) {
       <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
     </div>
   `;
+  // Scroll smoothly to top so the user always sees success or error messages
+  window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
 // Clear alert banner
