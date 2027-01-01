@@ -24,6 +24,9 @@ const reportRoutes = require("./routes/reportRoutes");
 const app = express();
 const PORT = process.env.PORT || 5000;
 
+// Trust reverse proxy headers (Render / Railway HTTPS load balancers)
+app.set("trust proxy", 1);
+
 // Allowed browser origins for CORS with credentials (HttpOnly cookies)
 const allowedOrigins = [
   "http://localhost:5000",
@@ -32,17 +35,25 @@ const allowedOrigins = [
   "http://127.0.0.1:5500"
 ];
 
+if (process.env.CLIENT_URL) {
+  allowedOrigins.push(process.env.CLIENT_URL.replace(/\/$/, ""));
+}
+
 app.use(
-  cors({
-    origin: function (origin, callback) {
-      // Allow non-browser tools (Postman, curl) and configured local origins
-      if (!origin || allowedOrigins.includes(origin)) {
-        callback(null, true);
-      } else {
-        callback(new Error("Origin not allowed by CORS"));
-      }
-    },
-    credentials: true
+  cors(function (req, callback) {
+    const origin = req.header("Origin");
+    const host = req.header("Host");
+    const isSameOrigin =
+      origin &&
+      host &&
+      (origin === `https://${host}` || origin === `http://${host}`);
+
+    // Allow non-browser tools, configured origins, and same-origin deployed domains
+    if (!origin || allowedOrigins.includes(origin) || isSameOrigin) {
+      callback(null, { origin: true, credentials: true });
+    } else {
+      callback(new Error("Origin not allowed by CORS"));
+    }
   })
 );
 app.use(express.json());
@@ -114,8 +125,8 @@ async function startServer() {
     await connectSQLite();
     await connectMongoDB();
 
-    app.listen(PORT, function () {
-      console.log(`Server running at http://localhost:${PORT}`);
+    app.listen(PORT, "0.0.0.0", function () {
+      console.log(`Server running on port ${PORT} (http://localhost:${PORT})`);
       console.log(`Open the web app at http://localhost:${PORT}/login.html`);
     });
   } catch (error) {
