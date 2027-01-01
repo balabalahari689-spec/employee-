@@ -1,0 +1,26 @@
+# Dependencies
+node_modules/
+backend/node_modules/
+
+# Environment secrets (NEVER commit real credentials)
+.env
+backend/.env
+*.env.local
+
+# Logs and local runtime database
+*.log
+*.db
+*.db-journal
+logs/
+backend/logs/*.log
+backend/database/*.db
+backend/database/*.db-journal
+
+# Packaged download archives (optional; keep group-modules/ source tracked)
+downloads/
+
+# OS and IDE files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

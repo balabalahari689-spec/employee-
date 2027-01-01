@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Employee Dashboard | SmartHRMS</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/logo.svg" />
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <div class="sidebar-overlay" id="sidebar-overlay"></div>
+  <div class="app-layout">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand">
+        <img src="/assets/logo.svg" alt="SmartHRMS" />
+        <div class="sidebar-brand-text">
+          <strong>SmartHRMS</strong>
+          <span>Employee Portal</span>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-group-label">My Workspace</div>
+        <button class="nav-item active" data-section="overview">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+          Dashboard
+        </button>
+        <button class="nav-item" data-section="profile">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M6 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2"/></svg>
+          My Profile
+        </button>
+        <button class="nav-item" data-section="attendance">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          Attendance
+        </button>
+        <button class="nav-item" data-section="leaves">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+          Leave Management
+        </button>
+        <button class="nav-item" data-section="payroll">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+          Salary Details
+        </button>
+        <button class="nav-item" data-section="goals">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+          Goals &amp; KPIs
+        </button>
+        <button class="nav-item" data-section="reviews">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          Performance Reviews
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="sidebar-user">
+          <div class="avatar" id="sidebar-user-avatar">EM</div>
+          <div class="sidebar-user-meta">
+            <strong id="sidebar-user-name">Loading...</strong>
+            <span id="sidebar-user-role">Employee</span>
+          </div>
+        </div>
+        <button type="button" class="btn btn-sm btn-logout" id="logout-btn">Sign Out</button>
+      </div>
+    </aside>
+
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle menu">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+          <h1 class="topbar-title" id="page-title">Employee Dashboard</h1>
+        </div>
+        <div class="topbar-right">
+          <div id="db-status-chips"></div>
+          <button type="button" class="btn btn-secondary btn-sm" id="change-pw-btn">Password</button>
+        </div>
+      </header>
+
+      <main class="content">
+        <div id="mongo-banner"></div>
+
+        <!-- OVERVIEW -->
+        <section id="section-overview" class="section-view active">
+          <div class="welcome-banner">
+            <div>
+              <h2 id="emp-welcome-heading">Welcome back!</h2>
+              <p id="emp-welcome-sub">Loading your profile and today's attendance status...</p>
+            </div>
+            <div class="toolbar">
+              <button type="button" class="btn btn-success" id="btn-checkin">Check In</button>
+              <button type="button" class="btn btn-secondary" id="btn-checkout" style="background:rgba(255,255,255,0.16);color:#fff;border-color:rgba(255,255,255,0.3);">Check Out</button>
+            </div>
+          </div>
+
+          <div class="kpi-grid" id="emp-kpis"></div>
+
+          <div class="charts-grid">
+            <div class="card">
+              <div class="card-header"><div><h3 class="card-title">My Latest Performance Breakdown</h3><p class="card-subtitle">Weighted across Goals, KPIs, Attendance, Feedback &amp; Learning</p></div></div>
+              <div class="card-body"><div class="chart-box"><canvas id="chart-emp-perf"></canvas></div></div>
+            </div>
+            <div class="card">
+              <div class="card-header"><div><h3 class="card-title">Leave Balance Overview</h3><p class="card-subtitle">Remaining annual leave days by category</p></div></div>
+              <div class="card-body"><div class="chart-box"><canvas id="chart-emp-leave"></canvas></div></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header"><div><h3 class="card-title">Assigned Goals</h3></div></div>
+            <div id="emp-overview-goals"></div>
+          </div>
+        </section>
+
+        <!-- PROFILE -->
+        <section id="section-profile" class="section-view">
+          <div class="card">
+            <div class="card-header">
+              <div><h3 class="card-title">Personal Profile</h3><p class="card-subtitle">Your HR record stored in SQLite</p></div>
+              <button type="button" class="btn btn-primary btn-sm" id="profile-pw-btn">Change Password</button>
+            </div>
+            <div class="card-body" id="emp-profile-body"></div>
+          </div>
+        </section>
+
+        <!-- ATTENDANCE -->
+        <section id="section-attendance" class="section-view">
+          <div class="card">
+            <div class="card-header">
+              <div><h3 class="card-title">My Attendance History</h3><p class="card-subtitle">Daily check-in, check-out &amp; work hours</p></div>
+              <div class="toolbar">
+                <input type="month" id="emp-att-month" class="form-control" />
+                <button type="button" class="btn btn-success btn-sm" id="att-checkin-btn">Check In</button>
+                <button type="button" class="btn btn-secondary btn-sm" id="att-checkout-btn">Check Out</button>
+              </div>
+            </div>
+            <div id="emp-att-table"></div>
+          </div>
+        </section>
+
+        <!-- LEAVES -->
+        <section id="section-leaves" class="section-view">
+          <div class="kpi-grid" id="emp-leave-cards"></div>
+          <div class="card">
+            <div class="card-header">
+              <div><h3 class="card-title">My Leave Requests</h3><p class="card-subtitle">Apply for leave and track approval status</p></div>
+              <button type="button" class="btn btn-primary" id="apply-leave-btn">+ Apply for Leave</button>
+            </div>
+            <div id="emp-leaves-table"></div>
+          </div>
+        </section>
+
+        <!-- PAYROLL -->
+        <section id="section-payroll" class="section-view">
+          <div class="card">
+            <div class="card-header"><div><h3 class="card-title">Salary Details &amp; Payslips</h3><p class="card-subtitle">Monthly earnings and statutory deductions</p></div></div>
+            <div id="emp-payroll-table"></div>
+          </div>
+        </section>
+
+        <!-- GOALS & KPIS -->
+        <section id="section-goals" class="section-view">
+          <div class="card">
+            <div class="card-header"><div><h3 class="card-title">My Assigned Goals</h3><p class="card-subtitle">Update your current progress on active goals</p></div></div>
+            <div id="emp-goals-table"></div>
+          </div>
+          <div class="card">
+            <div class="card-header"><div><h3 class="card-title">My KPI Measurements</h3></div></div>
+            <div id="emp-kpis-table"></div>
+          </div>
+        </section>
+
+        <!-- REVIEWS -->
+        <section id="section-reviews" class="section-view">
+          <div class="card">
+            <div class="card-header"><div><h3 class="card-title">Performance Review History</h3><p class="card-subtitle">Calculated using SQLite attendance &amp; MongoDB metrics</p></div></div>
+            <div id="emp-reviews-table"></div>
+          </div>
+          <div class="card">
+            <div class="card-header"><div><h3 class="card-title">Feedback Received</h3></div></div>
+            <div id="emp-feedback-table"></div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="/vendor/chart.umd.min.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/ui.js"></script>
+  <script src="/js/performance-ui.js"></script>
+  <script src="/js/employee.js"></script>
+</body>
+</html>

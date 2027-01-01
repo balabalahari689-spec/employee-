@@ -1,0 +1,42 @@
+{
+  "name": "smart-employee-management",
+  "version": "1.0.0",
+  "description": "Smart Employee Management and Performance Tracking System Using Node.js, Express.js, SQLite and MongoDB",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "init-db": "node scripts/init-db.js",
+    "seed": "node scripts/seed.js",
+    "test": "node scripts/verify.js"
+  },
+  "keywords": [
+    "employee-management",
+    "performance-tracking",
+    "express",
+    "sqlite",
+    "mongodb",
+    "mongoose",
+    "jwt",
+    "bcrypt"
+  ],
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "dependencies": {
+    "bcrypt": "^6.0.0",
+    "better-sqlite3": "^12.4.1",
+    "chart.js": "^4.4.8",
+    "cookie-parser": "^1.4.7",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "express-rate-limit": "^7.5.0",
+    "express-validator": "^7.2.1",
+    "helmet": "^8.0.0",
+    "jsonwebtoken": "^9.0.2",
+    "mongoose": "^8.9.5",
+    "morgan": "^1.10.0"
+  }
+}

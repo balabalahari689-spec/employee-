@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Manager Dashboard | SmartHRMS</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/logo.svg" />
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <div class="sidebar-overlay" id="sidebar-overlay"></div>
+  <div class="app-layout">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand">
+        <img src="/assets/logo.svg" alt="SmartHRMS" />
+        <div class="sidebar-brand-text">
+          <strong>SmartHRMS</strong>
+          <span>Manager Portal</span>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-group-label">Team Management</div>
+        <button class="nav-item active" data-section="overview">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+          Dashboard
+        </button>
+        <button class="nav-item" data-section="team">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+          My Team
+        </button>
+        <button class="nav-item" data-section="attendance">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          Team Attendance
+        </button>
+        <button class="nav-item" data-section="leaves">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+          Team Leaves
+        </button>
+        <button class="nav-item" data-section="performance">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          Goals, KPIs &amp; Reviews
+        </button>
+        <button class="nav-item" data-section="reports">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+          Team Reports
+        </button>
+        <div class="nav-group-label">Personal</div>
+        <button class="nav-item" data-section="personal">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M6 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2"/></svg>
+          My Profile &amp; Salary
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="sidebar-user">
+          <div class="avatar" id="sidebar-user-avatar">MG</div>
+          <div class="sidebar-user-meta">
+            <strong id="sidebar-user-name">Loading...</strong>
+            <span id="sidebar-user-role">Manager</span>
+          </div>
+        </div>
+        <button type="button" class="btn btn-sm btn-logout" id="logout-btn">Sign Out</button>
+      </div>
+    </aside>
+
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle menu">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+          <h1 class="topbar-title" id="page-title">Manager Dashboard</h1>
+        </div>
+        <div class="topbar-right">
+          <div id="db-status-chips"></div>
+          <button type="button" class="btn btn-secondary btn-sm" id="change-pw-btn">Password</button>
+        </div>
+      </header>
+
+      <main class="content">
+        <div id="mongo-banner"></div>
+
+        <!-- OVERVIEW -->
+        <section id="section-overview" class="section-view active">
+          <div class="kpi-grid" id="manager-kpis"></div>
+          <div class="charts-grid">
+            <div class="card">
+              <div class="card-header"><div><h3 class="card-title">Team Performance Scores</h3><p class="card-subtitle">Latest weighted reviews from MongoDB</p></div></div>
+              <div class="card-body"><div class="chart-box"><canvas id="chart-team-scores"></canvas></div></div>
+            </div>
+            <div class="card">
+              <div class="card-header"><div><h3 class="card-title">Team Goal Status</h3><p class="card-subtitle">Completion progress overview</p></div></div>
+              <div class="card-body"><div class="chart-box"><canvas id="chart-team-goals"></canvas></div></div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-header"><div><h3 class="card-title">Today's Team Attendance</h3><p class="card-subtitle">Direct reports status for today</p></div></div>
+            <div id="mgr-today-att-table"></div>
+          </div>
+        </section>
+
+        <!-- MY TEAM -->
+        <section id="section-team" class="section-view">
+          <div class="card">
+            <div class="card-header">
+              <div><h3 class="card-title">Direct Reports</h3><p class="card-subtitle">Employees reporting to you</p></div>
+              <input type="search" id="team-search" class="form-control" placeholder="Search team member..." />
+            </div>
+            <div id="team-table-wrap"></div>
+          </div>
+        </section>
+
+        <!-- ATTENDANCE -->
+        <section id="section-attendance" class="section-view">
+          <div class="card">
+            <div class="card-header">
+              <div><h3 class="card-title">Team Attendance</h3><p class="card-subtitle">Mark daily attendance and review monthly logs</p></div>
+              <div class="toolbar">
+                <input type="month" id="mgr-att-month" class="form-control" />
+                <button type="button" class="btn btn-primary" id="mgr-mark-att-btn">+ Mark Attendance</button>
+              </div>
+            </div>
+            <div id="mgr-att-table-wrap"></div>
+          </div>
+        </section>
+
+        <!-- LEAVES -->
+        <section id="section-leaves" class="section-view">
+          <div class="card">
+            <div class="card-header">
+              <div><h3 class="card-title">Team Leave Requests</h3><p class="card-subtitle">Approve or reject leave applications from your direct reports</p></div>
+              <button type="button" class="btn btn-secondary btn-sm" id="mgr-apply-own-leave">Apply Own Leave</button>
+            </div>
+            <div id="mgr-leaves-table-wrap"></div>
+          </div>
+        </section>
+
+        <!-- PERFORMANCE -->
+        <section id="section-performance" class="section-view">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">Team Performance Management</h3>
+                <p class="card-subtitle">Goals (35%) + KPIs (25%) + Attendance (15%) + Feedback (15%) + Learning (10%)</p>
+              </div>
+              <div class="toolbar">
+                <button type="button" class="btn btn-secondary btn-sm" id="mgr-add-goal-btn">+ Assign Goal</button>
+                <button type="button" class="btn btn-secondary btn-sm" id="mgr-add-kpi-btn">+ Record KPI</button>
+                <button type="button" class="btn btn-secondary btn-sm" id="mgr-add-fb-btn">+ Submit Feedback</button>
+                <button type="button" class="btn btn-primary btn-sm" id="mgr-calc-review-btn">Calculate Review</button>
+              </div>
+            </div>
+            <div class="subtabs" id="mgr-perf-subtabs">
+              <button class="subtab active" data-subtab="goals">Goals</button>
+              <button class="subtab" data-subtab="kpis">KPI Logs</button>
+              <button class="subtab" data-subtab="feedback">Feedback</button>
+              <button class="subtab" data-subtab="reviews">Performance Reviews</button>
+            </div>
+            <div class="subtab-panel active" id="mgr-subtab-goals"></div>
+            <div class="subtab-panel" id="mgr-subtab-kpis"></div>
+            <div class="subtab-panel" id="mgr-subtab-feedback"></div>
+            <div class="subtab-panel" id="mgr-subtab-reviews"></div>
+          </div>
+        </section>
+
+        <!-- REPORTS -->
+        <section id="section-reports" class="section-view">
+          <div class="reports-grid">
+            <div class="report-card">
+              <div><h3>Team Roster Report</h3><p>Export your direct reports list as CSV.</p></div>
+              <a class="btn btn-primary btn-sm" href="/api/reports/employees?format=csv">Export CSV</a>
+            </div>
+            <div class="report-card">
+              <div><h3>Team Attendance Report</h3><p>Monthly attendance breakdown for your team.</p></div>
+              <a class="btn btn-primary btn-sm" href="/api/reports/attendance?format=csv">Export CSV</a>
+            </div>
+            <div class="report-card">
+              <div><h3>Team Leave Report</h3><p>All team leave requests and statuses.</p></div>
+              <a class="btn btn-primary btn-sm" href="/api/reports/leave?format=csv">Export CSV</a>
+            </div>
+            <div class="report-card">
+              <div><h3>Team Performance Report</h3><p>Weighted score breakdowns from MongoDB.</p></div>
+              <a class="btn btn-primary btn-sm" href="/api/reports/performance?format=csv">Export CSV</a>
+            </div>
+          </div>
+        </section>
+
+        <!-- PERSONAL -->
+        <section id="section-personal" class="section-view">
+          <div class="card">
+            <div class="card-header"><div><h3 class="card-title">My Profile</h3></div></div>
+            <div class="card-body" id="mgr-profile-body"></div>
+          </div>
+          <div class="card">
+            <div class="card-header"><div><h3 class="card-title">My Salary Slips</h3></div></div>
+            <div id="mgr-salary-table"></div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="/vendor/chart.umd.min.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/ui.js"></script>
+  <script src="/js/performance-ui.js"></script>
+  <script src="/js/manager.js"></script>
+</body>
+</html>

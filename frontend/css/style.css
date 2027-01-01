@@ -1,0 +1,237 @@
+/* Simple Blue, White & Light Grey Academic Theme */
+:root {
+  --primary-blue: #1d4ed8;
+  --primary-blue-dark: #1e40af;
+  --sidebar-bg: #1e3a8a;
+  --sidebar-hover: rgba(255, 255, 255, 0.14);
+  --page-bg: #f4f6f9;
+  --card-border: #e5e7eb;
+  --text-dark: #1f2937;
+  --text-muted: #6b7280;
+}
+
+body {
+  background-color: var(--page-bg);
+  color: var(--text-dark);
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  min-height: 100vh;
+}
+
+/* Login page wrapper */
+.login-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+  padding: 1rem;
+}
+
+.login-card {
+  width: 100%;
+  max-width: 440px;
+  border: 1px solid var(--card-border);
+  border-radius: 12px;
+  box-shadow: 0 10px 25px rgba(30, 58, 138, 0.1);
+}
+
+.login-brand-badge {
+  width: 56px;
+  height: 56px;
+  border-radius: 12px;
+  background-color: var(--primary-blue);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+/* App layout */
+.app-wrapper {
+  display: flex;
+  min-height: 100vh;
+}
+
+.sidebar {
+  width: 250px;
+  background-color: var(--sidebar-bg);
+  color: #ffffff;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 1.25rem 0.75rem;
+}
+
+.sidebar-brand {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #ffffff;
+  text-decoration: none;
+  padding: 0.25rem 0.75rem 1rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+  margin-bottom: 0.75rem;
+}
+
+.sidebar .nav-link {
+  color: rgba(255, 255, 255, 0.88);
+  padding: 0.6rem 0.85rem;
+  border-radius: 8px;
+  margin-bottom: 0.2rem;
+  font-size: 0.94rem;
+  transition: background-color 0.15s ease;
+}
+
+.sidebar .nav-link:hover,
+.sidebar .nav-link.active {
+  background-color: var(--sidebar-hover);
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.main-content {
+  flex-grow: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.topbar {
+  background-color: #ffffff;
+  border-bottom: 1px solid var(--card-border);
+  padding: 0.85rem 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.page-body {
+  padding: 1.5rem;
+  flex-grow: 1;
+}
+
+/* Cards */
+.card {
+  border: 1px solid var(--card-border);
+  border-radius: 10px;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+}
+
+.stat-card {
+  border-left: 4px solid var(--primary-blue);
+}
+
+.stat-card.stat-success {
+  border-left-color: #16a34a;
+}
+
+.stat-card.stat-danger {
+  border-left-color: #dc2626;
+}
+
+.stat-card.stat-warning {
+  border-left-color: #d97706;
+}
+
+.stat-card.stat-info {
+  border-left-color: #0284c7;
+}
+
+.stat-card.stat-secondary {
+  border-left-color: #64748b;
+}
+
+.stat-label {
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.stat-value {
+  font-size: 1.85rem;
+  font-weight: 700;
+  color: var(--text-dark);
+  margin-top: 0.25rem;
+}
+
+/* Buttons & forms */
+.btn-primary {
+  background-color: var(--primary-blue);
+  border-color: var(--primary-blue);
+}
+
+.btn-primary:hover {
+  background-color: var(--primary-blue-dark);
+  border-color: var(--primary-blue-dark);
+}
+
+/* Tables */
+.table thead th {
+  background-color: #f8fafc;
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: #475569;
+  white-space: nowrap;
+}
+
+.table td {
+  vertical-align: middle;
+}
+
+/* Chart container */
+.chart-box {
+  position: relative;
+  height: 270px;
+  width: 100%;
+}
+
+/* Logs box */
+.log-viewer {
+  background-color: #0f172a;
+  color: #e2e8f0;
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 0.82rem;
+  padding: 1rem;
+  border-radius: 8px;
+  max-height: 360px;
+  overflow-y: auto;
+  white-space: pre-wrap;
+}
+
+/* Star rating text */
+.rating-stars {
+  color: #d97706;
+  font-weight: 600;
+}
+
+/* Loading spinner overlay */
+#loadingIndicator {
+  display: none;
+  margin-bottom: 1rem;
+}
+
+/* Responsive adjustments */
+@media (max-width: 991.98px) {
+  .app-wrapper {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    width: 100%;
+    padding: 0.75rem;
+  }
+
+  .sidebar .nav {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 0.25rem;
+  }
+
+  .page-body {
+    padding: 1rem;
+  }
+}

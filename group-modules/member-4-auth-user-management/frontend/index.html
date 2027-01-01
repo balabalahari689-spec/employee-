@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Employee Management System</title>
+  <script>
+    // Redirect user based on stored login status and role
+    const token = localStorage.getItem("sem_token");
+    const rawUser = localStorage.getItem("sem_user");
+
+    if (token && rawUser) {
+      try {
+        const user = JSON.parse(rawUser);
+        if (user.role === "admin") {
+          window.location.replace("admin-dashboard.html");
+        } else {
+          window.location.replace("employee-dashboard.html");
+        }
+      } catch (error) {
+        window.location.replace("login.html");
+      }
+    } else {
+      window.location.replace("login.html");
+    }
+  </script>
+</head>
+<body>
+  <p>Redirecting to login page...</p>
+</body>
+</html>
